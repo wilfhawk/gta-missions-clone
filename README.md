@@ -13,8 +13,8 @@ npm run build
 
 ## Structure
 
-- `components/MissionForm.vue` – email form with validation (demo only)
+- `components/MissionForm.vue` – email form with validation (demo only); "Sign in with Demo" opens a mission screen where you can send missions and tick them off (in memory, resets on reload)
 - `components/ChatSidebar.vue` – creator header, like/subscribe, messages, reactions, composer
-- `utils/chat.ts` – pure helpers (email check, reaction toggle, avatar color), unit-tested in `tests/`
+- `utils/chat.ts`, `utils/missions.ts` – pure helpers, unit-tested in `tests/`
 
 No environment variables are required.

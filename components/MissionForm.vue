@@ -1,7 +1,12 @@
 <script setup lang="ts">
+import { addMission, toggleMission, type Mission } from '~/utils/missions'
+
 const email = ref('')
 const error = ref('')
 const sent = ref(false)
+const signedIn = ref(false)
+const missions = ref<Mission[]>([])
+const title = ref('')
 
 function submit() {
   if (!isValidEmail(email.value)) {
@@ -12,11 +17,22 @@ function submit() {
   error.value = ''
   sent.value = true
 }
+
+function signInDemo() {
+  signedIn.value = true
+  error.value = ''
+  sent.value = false
+}
+
+function sendMission() {
+  missions.value = addMission(missions.value, title.value)
+  title.value = ''
+}
 </script>
 
 <template>
   <section class="mission">
-    <form novalidate @submit.prevent="submit">
+    <form v-if="!signedIn" novalidate @submit.prevent="submit">
       <p class="eyebrow">Quest drop</p>
       <h1>Send a mission</h1>
       <p class="sub">Sign in to create and share real-life missions.</p>
@@ -28,8 +44,25 @@ function submit() {
 
       <button class="primary" type="submit">Continue with email</button>
       <div class="or"><span>or</span></div>
-      <button class="secondary" type="button">Sign in with Demo</button>
+      <button class="secondary" type="button" @click="signInDemo">Sign in with Demo</button>
     </form>
+
+    <div v-else class="panel">
+      <p class="eyebrow">Signed in as demo</p>
+      <h1>Send a mission</h1>
+      <form novalidate @submit.prevent="sendMission">
+        <label for="title">Mission</label>
+        <input id="title" v-model="title" placeholder="Pick up milk on the way home" autocomplete="off">
+        <button class="primary" type="submit" :disabled="!title.trim()">Send mission</button>
+      </form>
+      <ul class="missions">
+        <li v-for="m in missions" :key="m.id" :class="{ done: m.done }">
+          <label><input type="checkbox" :checked="m.done" @change="missions = toggleMission(missions, m.id)"> {{ m.title }}</label>
+        </li>
+      </ul>
+      <p v-if="!missions.length" class="sub">No missions yet. Send your first one.</p>
+      <button class="secondary" type="button" @click="signedIn = false">Sign out</button>
+    </div>
   </section>
 </template>
 
@@ -51,4 +84,12 @@ input:focus-visible { outline: 2px solid var(--accent); }
 .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .feedback { margin: 8px 0 0; color: var(--accent); font-size: 13px; }
 .feedback.ok { color: #86efac; }
+.panel { width: min(390px, 100%); }
+.panel form { margin-bottom: 16px; }
+.primary:disabled { opacity: .5; cursor: not-allowed; }
+.missions { margin: 16px 0; padding: 0; list-style: none; max-height: 40dvh; overflow-y: auto; }
+.missions li { padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 2px; }
+.missions li label { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink); font: 500 15px Inter, sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.missions li input { width: auto; height: auto; }
+.missions li.done label { color: var(--muted); text-decoration: line-through; }
 </style>
