@@ -90,7 +90,9 @@ h2 { margin: 0 0 12px; font-size: 17px; letter-spacing: -.02em; }
 .pill { padding: 6px 12px; font-size: 12px; font-weight: 600; background: #2a2f55; border: 0; border-radius: 99px; }
 .pill.sub { background: #cfd2e3; color: #1b1f3b; }
 .avatar { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; font-size: 14px; color: #fff; }
-.messages { flex: 1; margin: 0; padding: 8px 20px; list-style: none; overflow-y: auto; }
+.messages { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 8px 20px; list-style: none; overflow-y: auto; }
+.messages li:first-child { margin-top: auto; }
+.text { margin-left: 6px; }
 .messages li { display: flex; gap: 10px; padding: 8px 0; }
 .body { min-width: 0; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 .card { margin-top: 4px; padding: 10px 14px; border: 1px solid var(--muted); border-radius: 10px; font-weight: 600; }
