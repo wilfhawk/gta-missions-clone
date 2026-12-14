@@ -12,5 +12,5 @@ export default defineNuxtConfig({
       ]
     }
   },
-  css: ['~/assets/main.css']
+  css: ['maplibre-gl/dist/maplibre-gl.css', '~/assets/main.css']
 })

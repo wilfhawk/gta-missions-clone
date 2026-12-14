@@ -27,6 +27,16 @@ button { cursor: pointer; }
   height: 100dvh;
 }
 
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
+
+.stage { display: grid; flex: 1; grid-template-columns: 316px 1fr; min-height: 0; }
+.panel { display: flex; flex-direction: column; min-height: 0; padding: 20px; overflow-y: auto; background: #1b1f3b; border-right: 1px solid var(--line); }
+.panel h1 { margin: 0; font: 700 34px/1.02 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.map { position: relative; min-height: 0; }
+
 @media (max-width: 800px) {
   .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: auto; min-height: 100dvh; }
+  .main { height: auto; }
+  .stage { grid-template-columns: 1fr; grid-template-rows: auto 60dvh; }
+  .panel { border-right: 0; }
 }
